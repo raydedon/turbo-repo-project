@@ -7,7 +7,10 @@
     "lint": "turbo run lint",
     "format": "prettier --write \"**/*.{ts,tsx,md}\"",
     "check-types": "turbo run check-types",
-    "start-services": "turbo run dev --filter=users-service, products-service, orders-service"  
+    "start-services": "turbo run dev --filter=users-service --filter=posts-service --filter=comments-service",
+    "prisma-studio:users": "npm --workspace users-service exec -- prisma studio --port 5555",
+    "prisma-studio:posts": "npm --workspace posts-service exec -- prisma studio --port 5556",
+    "prisma-studio:comments": "npm --workspace comments-service exec -- prisma studio --port 5557"
   },
   "devDependencies": {
     "prettier": "^3.7.4",
