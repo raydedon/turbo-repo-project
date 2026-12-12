@@ -11,7 +11,7 @@ on:
 env:
   AWS_REGION: ap-southeast-2
   PROJECT: turbo-graphql
-  ACCOUNT: 791896160927
+  ACCOUNT: 497172046703
 
 jobs:
   build-services:
