@@ -1,5 +1,6 @@
 "use client";
 
+import { Loader } from "@repo/ui/loader";
 import { useQuery } from "@apollo/client/react";
 import { gql } from "@apollo/client/core";
 import Link from "next/link";
@@ -51,9 +52,7 @@ export default function UserPostsSection({ userId }: { userId: number }) {
       </h2>
 
       {loading && (
-        <p style={{ color: "var(--muted)", fontSize: "0.875rem" }}>
-          Loading posts…
-        </p>
+        <Loader label="Loading posts…" />
       )}
 
       {error && (

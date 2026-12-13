@@ -1,5 +1,6 @@
 "use client";
 
+import { Loader } from "@repo/ui/loader";
 import { gql } from "@apollo/client/core";
 import { useQuery } from "@apollo/client/react";
 import type { Comment } from "../lib/types";
@@ -36,9 +37,7 @@ export default function CommentsSection({ postId }: Props) {
 
   if (loading) {
     return (
-      <p style={{ color: "var(--muted)", fontSize: "0.9rem" }}>
-        Loading comments…
-      </p>
+      <Loader label="Loading comments…" />
     );
   }
 

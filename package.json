@@ -8,6 +8,7 @@
     "format": "prettier --write \"**/*.{ts,tsx,md}\"",
     "check-types": "turbo run check-types",
     "start-services": "turbo run dev --filter=users-service --filter=posts-service --filter=comments-service",
+    "start-fe": "turbo run dev --filter=users --filter=blogs",
     "prisma-studio:users": "npm --workspace users-service exec -- prisma studio --port 5555",
     "prisma-studio:posts": "npm --workspace posts-service exec -- prisma studio --port 5556",
     "prisma-studio:comments": "npm --workspace comments-service exec -- prisma studio --port 5557"

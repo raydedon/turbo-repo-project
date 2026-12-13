@@ -1,5 +1,6 @@
 "use client";
 
+import { Loader } from "@repo/ui/loader";
 import { useState } from "react";
 import Link from "next/link";
 import { gql } from "@apollo/client/core";
@@ -36,7 +37,7 @@ export default function UsersPage() {
   const { data, loading, error } = useQuery<QueryData>(GET_USERS);
 
   if (loading) {
-    return <p style={{ color: "var(--muted)", fontSize: "0.9rem" }}>Loading users…</p>;
+    return <Loader label="Loading users…" />;
   }
 
   if (error) {

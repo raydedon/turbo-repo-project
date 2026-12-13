@@ -6,6 +6,7 @@ import { useQuery } from "@apollo/client/react";
 import { apolloClient } from "../lib/apollo-client";
 import type { Post } from "../lib/types";
 import BlogCard from "./BlogCard";
+import { Loader } from "@repo/ui/loader";
 
 const PER_PAGE = 6;
 
@@ -63,12 +64,12 @@ export default function BlogsSection() {
         )}
       </div>
 
-      {loading && (
-        <p style={{ color: "var(--muted)", fontSize: "0.9rem" }}>Loading posts…</p>
-      )}
+      {loading && <Loader label="Loading blogs…" />}
 
       {error && (
-        <p style={{ color: "var(--muted)", fontSize: "0.9rem" }}>Failed to load posts.</p>
+        <p style={{ color: "var(--muted)", fontSize: "0.9rem" }}>
+          Failed to load posts.
+        </p>
       )}
 
       {!loading && !error && (
@@ -96,15 +97,23 @@ export default function BlogsSection() {
               }}
             >
               {page > 1 && (
-                <PageButton onClick={() => setPage((p) => p - 1)}>← Prev</PageButton>
+                <PageButton onClick={() => setPage((p) => p - 1)}>
+                  ← Prev
+                </PageButton>
               )}
               {Array.from({ length: totalPages }, (_, i) => i + 1).map((p) => (
-                <PageButton key={p} onClick={() => setPage(p)} active={p === page}>
+                <PageButton
+                  key={p}
+                  onClick={() => setPage(p)}
+                  active={p === page}
+                >
                   {p}
                 </PageButton>
               ))}
               {page < totalPages && (
-                <PageButton onClick={() => setPage((p) => p + 1)}>Next →</PageButton>
+                <PageButton onClick={() => setPage((p) => p + 1)}>
+                  Next →
+                </PageButton>
               )}
             </nav>
           )}
