@@ -5,7 +5,8 @@ FROM base AS build
 COPY package*.json ./
 RUN npm install
 COPY . .
-RUN npx prisma generate
+# prisma.config.ts requires DATABASE_URL; generate never connects, so a placeholder is enough
+RUN DATABASE_URL=postgresql://build:build@localhost:5432/build npx prisma generate
 RUN npm run build
 
 FROM base AS runner
