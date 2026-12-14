@@ -18,6 +18,11 @@ interface Props {
 
 export default async function PostDetailPage({ params }: Props) {
   const { id } = await params;
+
+  if (!/^\d+$/.test(id)) {
+    notFound();
+  }
+
   const post = await getPostById(Number(id));
 
   if (!post) {

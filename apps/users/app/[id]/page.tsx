@@ -18,6 +18,11 @@ interface Props {
 
 export default async function UserDetailPage({ params }: Props) {
   const { id } = await params;
+
+  if (!/^\d+$/.test(id)) {
+    notFound();
+  }
+
   const userId = Number(id);
   const [user, posts] = await Promise.all([
     getUserById(userId),
