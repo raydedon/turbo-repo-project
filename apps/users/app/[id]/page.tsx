@@ -27,53 +27,54 @@ export default async function UserDetailPage({ params }: Props) {
   if (!user) notFound();
 
   return (
-    <div className="max-w-[720px]">
+    <div className="mx-auto flex flex-col gap-8 items-center">
       <Link
         href="/"
-        className="mb-6 inline-flex items-center gap-1 text-sm text-muted"
+        className="mb-6 inline-flex items-center gap-1 text-sm text-muted self-start"
       >
         ← Back to Users
       </Link>
+      <div className="max-w-[720px]">
+        <h1 className="mb-1 text-[1.75rem] font-bold">{user.name}</h1>
+        <p className="mb-8 text-muted">@{user.username}</p>
 
-      <h1 className="mb-1 text-[1.75rem] font-bold">{user.name}</h1>
-      <p className="mb-8 text-muted">@{user.username}</p>
+        <div className="grid grid-cols-2 gap-6">
+          <Section title="Contact">
+            <Field label="Email">
+              <a href={`mailto:${user.email}`}>{user.email}</a>
+            </Field>
+            <Field label="Phone">{user.phone}</Field>
+            <Field label="Website">
+              <a
+                href={`https://${user.website}`}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {user.website}
+              </a>
+            </Field>
+          </Section>
 
-      <div className="grid grid-cols-2 gap-6">
-        <Section title="Contact">
-          <Field label="Email">
-            <a href={`mailto:${user.email}`}>{user.email}</a>
-          </Field>
-          <Field label="Phone">{user.phone}</Field>
-          <Field label="Website">
-            <a
-              href={`https://${user.website}`}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {user.website}
-            </a>
-          </Field>
-        </Section>
+          <Section title="Address">
+            <Field label="Street">
+              {user.address.street}, {user.address.suite}
+            </Field>
+            <Field label="City">{user.address.city}</Field>
+            <Field label="Zipcode">{user.address.zipcode}</Field>
+            <Field label="Coordinates">
+              {user.address.geo.lat}, {user.address.geo.lng}
+            </Field>
+          </Section>
 
-        <Section title="Address">
-          <Field label="Street">
-            {user.address.street}, {user.address.suite}
-          </Field>
-          <Field label="City">{user.address.city}</Field>
-          <Field label="Zipcode">{user.address.zipcode}</Field>
-          <Field label="Coordinates">
-            {user.address.geo.lat}, {user.address.geo.lng}
-          </Field>
-        </Section>
+          <Section title="Company" className="col-span-full">
+            <Field label="Name">{user.company.name}</Field>
+            <Field label="Catch Phrase">{user.company.catchPhrase}</Field>
+            <Field label="Business">{user.company.bs}</Field>
+          </Section>
+        </div>
 
-        <Section title="Company" className="col-span-full">
-          <Field label="Name">{user.company.name}</Field>
-          <Field label="Catch Phrase">{user.company.catchPhrase}</Field>
-          <Field label="Business">{user.company.bs}</Field>
-        </Section>
+        <UserPostsSection posts={posts} />
       </div>
-
-      <UserPostsSection posts={posts} />
     </div>
   );
 }
