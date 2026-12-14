@@ -1,12 +1,8 @@
-"use client";
-
-import { useState } from "react";
+import Link from "next/link";
 import { gql } from "@apollo/client/core";
-import { useQuery } from "@apollo/client/react";
 import { apolloClient } from "../lib/apollo-client";
 import type { Post } from "../lib/types";
 import BlogCard from "./BlogCard";
-import { Loader } from "@repo/ui/loader";
 
 const PER_PAGE = 6;
 
@@ -41,81 +37,64 @@ interface PostsPage {
   };
 }
 
-export default function BlogsSection() {
-  const [page, setPage] = useState(1);
+interface IBlogsSectionProps {
+  page: number;
+}
 
-  const { data, loading, error } = useQuery<PostsPage>(GET_POSTS, {
-    client: apolloClient,
-    variables: { page, perPage: PER_PAGE },
-  });
+export default async function BlogsSection({ page }: IBlogsSectionProps) {
+  let data: PostsPage | undefined;
+  let failed = false;
 
-  const totalPages = data ? Math.ceil(data.posts.total / PER_PAGE) : 0;
-  const posts = data?.posts.posts ?? [];
+  try {
+    const result = await apolloClient.query<PostsPage>({
+      query: GET_POSTS,
+      variables: { page, perPage: PER_PAGE },
+      fetchPolicy: "no-cache",
+    });
+    data = result.data;
+  } catch {
+    failed = true;
+  }
+
   const total = data?.posts.total ?? 0;
+  const posts = data?.posts.posts ?? [];
+  const totalPages = Math.ceil(total / PER_PAGE);
 
   return (
-    <div>
-      <div style={{ marginBottom: "2rem" }}>
-        <h1 style={{ fontSize: "1.75rem", fontWeight: 700 }}>Blog Posts</h1>
-        {!loading && (
-          <p style={{ color: "var(--muted)", marginTop: "0.25rem" }}>
+    <div className="flex flex-col flex-wrap items-start justify-center gap-8">
+      <div className="mb-8">
+        <h1 className="text-[1.75rem] font-bold">Blog Posts</h1>
+        {!failed && (
+          <p className="mt-1 text-muted">
             {total} posts · sorted chronologically
           </p>
         )}
       </div>
 
-      {loading && <Loader label="Loading blogs…" />}
+      {failed && <p className="text-sm text-muted">Failed to load posts.</p>}
 
-      {error && (
-        <p style={{ color: "var(--muted)", fontSize: "0.9rem" }}>
-          Failed to load posts.
-        </p>
-      )}
-
-      {!loading && !error && (
+      {!failed && (
         <>
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fill, minmax(300px, 1fr))",
-              gap: "1.25rem",
-              marginBottom: "2.5rem",
-            }}
-          >
+          <div className="mb-10 grid grid-cols-[repeat(auto-fill,minmax(300px,1fr))] gap-5">
             {posts.map((post: Post) => (
               <BlogCard key={post.id} post={post} />
             ))}
           </div>
 
           {totalPages > 1 && (
-            <nav
-              style={{
-                display: "flex",
-                alignItems: "center",
-                gap: "0.5rem",
-                justifyContent: "center",
-              }}
-            >
+            <div className="flex items-center justify-center gap-2 self-end">
               {page > 1 && (
-                <PageButton onClick={() => setPage((p) => p - 1)}>
-                  ← Prev
-                </PageButton>
+                <PageLink href={`/?page=${page - 1}`}>← Prev</PageLink>
               )}
               {Array.from({ length: totalPages }, (_, i) => i + 1).map((p) => (
-                <PageButton
-                  key={p}
-                  onClick={() => setPage(p)}
-                  active={p === page}
-                >
+                <PageLink key={p} href={`/?page=${p}`} active={p === page}>
                   {p}
-                </PageButton>
+                </PageLink>
               ))}
               {page < totalPages && (
-                <PageButton onClick={() => setPage((p) => p + 1)}>
-                  Next →
-                </PageButton>
+                <PageLink href={`/?page=${page + 1}`}>Next →</PageLink>
               )}
-            </nav>
+            </div>
           )}
         </>
       )}
@@ -123,30 +102,23 @@ export default function BlogsSection() {
   );
 }
 
-function PageButton({
-  onClick,
+function PageLink({
+  href,
   children,
   active,
 }: {
-  onClick: () => void;
+  href: string;
   children: React.ReactNode;
   active?: boolean;
 }) {
   return (
-    <button
-      onClick={onClick}
-      style={{
-        padding: "0.4rem 0.75rem",
-        borderRadius: "0.375rem",
-        fontSize: "0.875rem",
-        border: "1px solid var(--border)",
-        background: active ? "var(--accent)" : "transparent",
-        color: active ? "#fff" : "var(--foreground)",
-        fontWeight: active ? 600 : 400,
-        cursor: "pointer",
-      }}
+    <Link
+      href={href}
+      className={`rounded-md border border-border px-4 py-2 text-sm ${
+        active ? "bg-accent font-semibold text-white" : "text-foreground"
+      }`}
     >
       {children}
-    </button>
+    </Link>
   );
 }
