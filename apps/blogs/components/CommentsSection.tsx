@@ -7,13 +7,7 @@ interface Props {
 }
 
 export default async function CommentsSection({ postId }: Props) {
-  let comments: Comment[];
-
-  try {
-    comments = await getCommentsByPostId(postId);
-  } catch {
-    return <p className="text-[0.9rem] text-muted">Failed to load comments.</p>;
-  }
+  const comments = await getCommentsByPostId(postId);
 
   return (
     <section>
