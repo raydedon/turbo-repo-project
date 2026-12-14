@@ -26,7 +26,7 @@ interface QueryData {
   users: User[];
 }
 
-const PER_PAGE = 10;
+const PER_PAGE = 5;
 const TH_CLASS =
   "px-4 py-3 text-xs font-semibold uppercase tracking-wider text-muted";
 const TD_CLASS = "px-4 py-3.5 align-middle";
