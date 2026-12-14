@@ -43,7 +43,7 @@ export default function CommentsSection({ postId }: Props) {
 
   if (error) {
     return (
-      <p style={{ color: "var(--muted)", fontSize: "0.9rem" }}>
+      <p className="text-[0.9rem] text-muted">
         Failed to load comments.
       </p>
     );
@@ -54,38 +54,22 @@ export default function CommentsSection({ postId }: Props) {
   return (
     <section>
       <h2
-        style={{
-          fontSize: "1.125rem",
-          fontWeight: 600,
-          marginBottom: "1.25rem",
-          paddingBottom: "0.75rem",
-          borderBottom: "2px solid var(--border)",
-          display: "flex",
-          alignItems: "center",
-          gap: "0.5rem",
-        }}
+        className="mb-5 flex items-center gap-2 border-b-2 border-border pb-3 text-lg font-semibold"
       >
         Comments
         <span
-          style={{
-            background: "var(--tag-bg)",
-            color: "var(--tag-color)",
-            borderRadius: "999px",
-            fontSize: "0.75rem",
-            fontWeight: 600,
-            padding: "0.1rem 0.6rem",
-          }}
+          className="rounded-full bg-tag px-2.5 py-0.5 text-xs font-semibold text-tag-foreground"
         >
           {comments.length}
         </span>
       </h2>
 
       {comments.length === 0 ? (
-        <p style={{ color: "var(--muted)", fontSize: "0.9rem" }}>
+        <p className="text-[0.9rem] text-muted">
           No comments yet.
         </p>
       ) : (
-        <div style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
+        <div className="flex flex-col gap-4">
           {comments.map((comment: Comment) => (
             <CommentCard key={comment.id} comment={comment} />
           ))}

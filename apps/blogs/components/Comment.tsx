@@ -7,35 +7,23 @@ interface Props {
 export default function Comment({ comment }: Props) {
   return (
     <div
-      style={{
-        background: "var(--card-bg)",
-        border: "1px solid var(--card-border)",
-        borderRadius: "0.625rem",
-        padding: "1rem 1.25rem",
-      }}
+      className="rounded-[0.625rem] border border-card-border bg-card px-5 py-4"
     >
       <div
-        style={{
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "flex-start",
-          marginBottom: "0.5rem",
-          flexWrap: "wrap",
-          gap: "0.25rem",
-        }}
+        className="mb-2 flex flex-wrap items-start justify-between gap-1"
       >
-        <span style={{ fontWeight: 600, fontSize: "0.875rem" }}>
+        <span className="text-sm font-semibold">
           {comment.user?.username}
         </span>
         <a
           href={`/users/${comment.userId}`}
-          style={{ fontSize: "0.75rem", color: "var(--muted)" }}
+          className="text-xs text-muted"
         >
           {comment.user?.email}
         </a>
       </div>
       <p
-        style={{ fontSize: "0.875rem", lineHeight: 1.6, color: "var(--muted)" }}
+        className="text-sm leading-relaxed text-muted"
       >
         {comment.body}
       </p>

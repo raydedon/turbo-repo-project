@@ -26,39 +26,24 @@ export default function RootLayout({
     <html lang="en">
       <body className={`${geistSans.variable} ${geistMono.variable}`}>
         <header
-          style={{
-            borderBottom: "1px solid var(--border)",
-            padding: "1rem 2rem",
-            display: "flex",
-            alignItems: "center",
-            gap: "1.5rem",
-          }}
+          className="flex items-center gap-6 border-b border-border px-8 py-4"
         >
           <a
             href="/users"
-            style={{
-              fontWeight: 700,
-              fontSize: "1.125rem",
-              color: "var(--foreground)",
-            }}
+            className="flex items-center text-lg leading-none font-bold text-foreground"
           >
             Users
           </a>
           <nav
-            style={{
-              display: "flex",
-              alignItems: "center",
-              gap: "1rem",
-              marginLeft: "auto",
-            }}
+            className="ml-auto flex items-center gap-4"
           >
-            <a href="/" style={{ fontSize: "0.875rem", fontWeight: 500 }}>
+            <a href="/" className="flex items-center text-sm leading-none font-medium">
               Blogs
             </a>
           </nav>
         </header>
         <ApolloProvider>
-          <main style={{ padding: "2rem" }}>{children}</main>
+          <main className="p-8">{children}</main>
         </ApolloProvider>
       </body>
     </html>

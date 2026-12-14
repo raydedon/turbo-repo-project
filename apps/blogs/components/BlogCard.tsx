@@ -15,84 +15,39 @@ function formatDate(iso: string) {
 
 export default function BlogCard({ post }: Props) {
   return (
-    <Link href={`/${post.id}`} style={{ textDecoration: "none", color: "inherit" }}>
+    <Link href={`/${post.id}`} className="text-inherit no-underline">
       <article
-        style={{
-          background: "var(--card-bg)",
-          border: "1px solid var(--card-border)",
-          borderRadius: "0.75rem",
-          padding: "1.25rem",
-          height: "100%",
-          display: "flex",
-          flexDirection: "column",
-          gap: "0.75rem",
-          transition: "border-color 0.15s",
-          cursor: "pointer",
-        }}
+        className="flex h-full cursor-pointer flex-col gap-3 rounded-xl border border-card-border bg-card p-5 transition-[border-color]"
       >
-        <time style={{ fontSize: "0.75rem", color: "var(--muted)" }}>
+        <time className="text-xs text-muted">
           {formatDate(post.publishedAt)}
         </time>
         <h2
-          style={{
-            fontSize: "1rem",
-            fontWeight: 600,
-            lineHeight: 1.4,
-            display: "-webkit-box",
-            WebkitLineClamp: 2,
-            WebkitBoxOrient: "vertical",
-            overflow: "hidden",
-          }}
+          className="line-clamp-2 text-base font-semibold leading-snug"
         >
           {post.title}
         </h2>
         <p
-          style={{
-            fontSize: "0.875rem",
-            color: "var(--muted)",
-            lineHeight: 1.6,
-            display: "-webkit-box",
-            WebkitLineClamp: 3,
-            WebkitBoxOrient: "vertical",
-            overflow: "hidden",
-            flex: 1,
-          }}
+          className="line-clamp-3 flex-1 text-sm leading-relaxed text-muted"
         >
           {post.body}
         </p>
         <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-            marginTop: "auto",
-          }}
+          className="mt-auto flex items-center justify-between"
         >
-          <span style={{ fontSize: "0.8rem", color: "var(--accent)" }}>Read more →</span>
+          <span className="text-[0.8rem] text-accent">Read more →</span>
           {post.author && (
-            <div style={{ display: "flex", alignItems: "center", gap: "0.375rem" }}>
+            <div className="flex items-center gap-1.5">
               <div
-                style={{
-                  width: "1.5rem",
-                  height: "1.5rem",
-                  borderRadius: "50%",
-                  background: "var(--accent)",
-                  color: "#fff",
-                  fontSize: "0.65rem",
-                  fontWeight: 700,
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  flexShrink: 0,
-                }}
+                className="flex size-6 shrink-0 items-center justify-center rounded-full bg-accent text-[0.65rem] font-bold text-white"
               >
                 {post.author.name.charAt(0).toUpperCase()}
               </div>
-              <div style={{ textAlign: "right" }}>
-                <p style={{ fontSize: "0.75rem", fontWeight: 600, lineHeight: 1.2 }}>
+              <div className="text-right">
+                <p className="text-xs font-semibold leading-tight">
                   {post.author.name}
                 </p>
-                <p style={{ fontSize: "0.65rem", color: "var(--muted)", lineHeight: 1.2 }}>
+                <p className="text-[0.65rem] leading-tight text-muted">
                   @{post.author.username}
                 </p>
               </div>

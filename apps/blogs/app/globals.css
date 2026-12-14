@@ -6,6 +6,10 @@
   --color-border: var(--border);
   --color-muted: var(--muted);
   --color-accent: var(--accent);
+  --color-card: var(--card-bg);
+  --color-card-border: var(--card-border);
+  --color-tag: var(--tag-bg);
+  --color-tag-foreground: var(--tag-color);
 }
 
 :root {

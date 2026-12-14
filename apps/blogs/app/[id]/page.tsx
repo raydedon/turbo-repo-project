@@ -23,47 +23,27 @@ export default async function PostDetailPage({ params }: Props) {
   }
 
   return (
-    <div style={{ maxWidth: "760px", margin: "0 auto" }}>
+    <div className="mx-auto max-w-[760px]">
       {/* Back link */}
       <Link
         href="/"
-        style={{
-          display: "inline-flex",
-          alignItems: "center",
-          gap: "0.25rem",
-          marginBottom: "1.5rem",
-          fontSize: "0.875rem",
-          color: "var(--muted)",
-          textDecoration: "none",
-        }}
+        className="mb-6 inline-flex items-center gap-1 text-sm text-muted no-underline"
       >
         ← Back to Posts
       </Link>
 
       {/* Post */}
-      <article style={{ marginBottom: "3rem" }}>
-        <time style={{ fontSize: "0.8rem", color: "var(--muted)" }}>
+      <article className="mb-12">
+        <time className="text-[0.8rem] text-muted">
           {formatDate(post.publishedAt)}
         </time>
         <h1
-          style={{
-            fontSize: "1.75rem",
-            fontWeight: 700,
-            lineHeight: 1.3,
-            margin: "0.5rem 0 1.5rem",
-            textTransform: "capitalize",
-          }}
+          className="mt-2 mb-6 text-[1.75rem] font-bold capitalize leading-[1.3]"
         >
           {post.title}
         </h1>
         <div
-          style={{
-            borderTop: "1px solid var(--border)",
-            paddingTop: "1.5rem",
-            lineHeight: 1.8,
-            color: "var(--foreground)",
-            whiteSpace: "pre-line",
-          }}
+          className="whitespace-pre-line border-t border-border pt-6 leading-[1.8] text-foreground"
         >
           {post.body}
         </div>
