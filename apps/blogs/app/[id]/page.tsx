@@ -1,4 +1,6 @@
+import { Suspense } from "react";
 import Link from "next/link";
+import { Loader } from "@repo/ui/loader";
 import { notFound } from "next/navigation";
 import { getPostById, getPosts } from "../../lib/api";
 import CommentsSection from "../../components/CommentsSection";
@@ -37,20 +39,18 @@ export default async function PostDetailPage({ params }: Props) {
         <time className="text-[0.8rem] text-muted">
           {formatDate(post.publishedAt)}
         </time>
-        <h1
-          className="mt-2 mb-6 text-[1.75rem] font-bold capitalize leading-[1.3]"
-        >
+        <h1 className="mt-2 mb-6 text-[1.75rem] font-bold capitalize leading-[1.3]">
           {post.title}
         </h1>
-        <div
-          className="whitespace-pre-line border-t border-border pt-6 leading-[1.8] text-foreground"
-        >
+        <div className="whitespace-pre-line border-t border-border pt-6 leading-[1.8] text-foreground">
           {post.body}
         </div>
       </article>
 
       {/* Comments */}
-      <CommentsSection postId={Number(id)} />
+      <Suspense fallback={<Loader label="Loading comments…" />}>
+        <CommentsSection postId={Number(id)} />
+      </Suspense>
     </div>
   );
 }
