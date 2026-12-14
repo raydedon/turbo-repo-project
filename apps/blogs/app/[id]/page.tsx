@@ -29,8 +29,24 @@ export default async function PostDetailPage({ params }: Props) {
     notFound();
   }
 
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: post.title,
+    datePublished: post.publishedAt,
+    author: post.author && { "@type": "Person", name: post.author.name },
+  };
+
   return (
     <div className="mx-auto max-w-[760px]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          // Escape "<" so post text cannot close the script tag
+          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
+
       {/* Back link */}
       <Link
         href="/"
