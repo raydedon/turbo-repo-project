@@ -2,6 +2,7 @@
 
 const nextConfig = {
   basePath: "/users",
+  cacheComponents: true,
 };
 
 export default nextConfig;

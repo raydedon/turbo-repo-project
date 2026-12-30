@@ -1,11 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getUsers, getUserById } from "../../lib/api";
-import UserPostsSection, {
-  getPostsByUser,
-} from "../../components/UserPostsSection";
-
-export const revalidate = 3600;
+import { getUsers, getUserById, getPostsByUser } from "../../lib/api";
+import UserPostsSection from "../../components/UserPostsSection";
 
 export async function generateStaticParams() {
   const users = await getUsers();

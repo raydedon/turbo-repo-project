@@ -1,3 +1,4 @@
+import { cacheLife } from "next/cache";
 import type { Comment, Post, PostsPage } from "./types";
 
 const GRAPHQL_URL =
@@ -6,13 +7,11 @@ const GRAPHQL_URL =
 async function gqlFetch<T>(
   query: string,
   variables?: Record<string, unknown>,
-  cacheOptions: RequestInit = { next: { revalidate: 3600 } },
 ): Promise<T> {
   const res = await fetch(GRAPHQL_URL, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ query, variables }),
-    ...cacheOptions,
   });
 
   if (!res.ok) {
@@ -31,7 +30,6 @@ async function gqlFetch<T>(
 export async function getPosts(
   page: number,
   perPage: number,
-  cacheOptions?: RequestInit,
 ): Promise<PostsPage> {
   const data = await gqlFetch<{
     posts: { total: number; page: number; perPage: number; posts: Post[] };
@@ -56,7 +54,6 @@ export async function getPosts(
       }
     }`,
     { page, perPage },
-    cacheOptions,
   );
 
   return {
@@ -68,6 +65,9 @@ export async function getPosts(
 }
 
 export async function getPostById(id: number): Promise<Post | undefined> {
+  "use cache";
+  cacheLife("hours");
+
   const data = await gqlFetch<{ post: Post | null }>(
     `query GetPost($id: ID!) {
       post(id: $id) {

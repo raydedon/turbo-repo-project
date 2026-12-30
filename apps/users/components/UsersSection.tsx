@@ -1,30 +1,6 @@
 import Link from "next/link";
-import { gql } from "@apollo/client/core";
-import { apolloClient } from "../lib/apollo-client";
+import { getUsers } from "../lib/api";
 import type { User } from "../lib/types";
-
-const GET_USERS = gql`
-  query GetUsers {
-    users {
-      id
-      name
-      username
-      email
-      phone
-      website
-      address {
-        city
-      }
-      company {
-        name
-      }
-    }
-  }
-`;
-
-interface QueryData {
-  users: User[];
-}
 
 const PER_PAGE = 5;
 const TH_CLASS =
@@ -36,24 +12,15 @@ interface IUsersPageProps {
 }
 
 const UsersSection = async ({ page }: IUsersPageProps) => {
-  let data: QueryData | undefined;
-  let failed = false;
+  let allUsers: User[];
 
+  // Catch here, outside the cached getUsers(), so a failure is never cached
   try {
-    const result = await apolloClient.query<QueryData>({
-      query: GET_USERS,
-      fetchPolicy: "no-cache",
-    });
-    data = result.data;
+    allUsers = await getUsers();
   } catch {
-    failed = true;
-  }
-
-  if (failed) {
     return <p className="text-[0.9rem] text-muted">Failed to load users.</p>;
   }
 
-  const allUsers = data?.users ?? [];
   const totalPages = Math.ceil(allUsers.length / PER_PAGE);
   const users = allUsers.slice((page - 1) * PER_PAGE, page * PER_PAGE);
 

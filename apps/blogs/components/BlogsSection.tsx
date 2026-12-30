@@ -1,3 +1,4 @@
+import { cacheLife } from "next/cache";
 import Link from "next/link";
 import { getPosts } from "../lib/api";
 import type { Post } from "../lib/types";
@@ -10,9 +11,10 @@ interface IBlogsSectionProps {
 }
 
 export default async function BlogsSection({ page }: IBlogsSectionProps) {
-  const { posts, total } = await getPosts(page, PER_PAGE, {
-    cache: "no-store",
-  });
+  "use cache: remote";
+  cacheLife("minutes");
+
+  const { posts, total } = await getPosts(page, PER_PAGE);
   const totalPages = Math.ceil(total / PER_PAGE);
 
   return (

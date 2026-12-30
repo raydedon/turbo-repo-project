@@ -5,8 +5,6 @@ import { notFound } from "next/navigation";
 import { getPostById, getPosts } from "../../lib/api";
 import CommentsSection from "../../components/CommentsSection";
 
-export const revalidate = 3600;
-
 export async function generateStaticParams() {
   const { posts } = await getPosts(1, 100);
   return posts.map((post) => ({ id: String(post.id) }));

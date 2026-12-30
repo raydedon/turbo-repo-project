@@ -1,21 +1,4 @@
-import { gql } from "@apollo/client/core";
-import { apolloClient } from "../lib/apollo-client";
 import type { Post } from "../lib/types";
-
-const GET_POSTS_BY_USER = gql`
-  query GetPostsByUser($userId: ID!) {
-    postsByUser(userId: $userId) {
-      id
-      title
-      body
-      publishedAt
-    }
-  }
-`;
-
-interface Data {
-  postsByUser: Post[];
-}
 
 function formatDate(iso: string) {
   return new Date(iso).toLocaleDateString("en-US", {
@@ -23,16 +6,6 @@ function formatDate(iso: string) {
     month: "short",
     day: "numeric",
   });
-}
-
-export async function getPostsByUser(userId: number): Promise<Post[]> {
-  const { data } = await apolloClient.query<Data>({
-    query: GET_POSTS_BY_USER,
-    variables: { userId },
-    fetchPolicy: "no-cache",
-  });
-
-  return data?.postsByUser ?? [];
 }
 
 export default function UserPostsSection({ posts }: { posts: Post[] }) {
