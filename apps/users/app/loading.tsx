@@ -1,5 +1,5 @@
-import { Loader } from "@repo/ui/loader";
+import { UsersTableSkeleton } from "@repo/ui/users-table-skeleton";
 
 export default function Loading() {
-  return <Loader label="Loading users…" />;
+  return <UsersTableSkeleton />;
 }

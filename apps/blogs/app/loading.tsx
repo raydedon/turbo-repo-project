@@ -1,5 +1,6 @@
-import { Loader } from "@repo/ui/loader";
+import { BlogsSectionSkeleton } from "@repo/ui/blogs-section-skeleton";
 
 export default function Loading() {
-  return <Loader label="Loading blogs…" />;
+  console.log("Loading blogs…");
+  return <BlogsSectionSkeleton />;
 }

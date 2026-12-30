@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import Link from "next/link";
-import { Loader } from "@repo/ui/loader";
+import { CommentsSkeleton } from "@repo/ui/comments-skeleton";
 import { notFound } from "next/navigation";
 import { getPostById, getPosts } from "../../lib/api";
 import CommentsSection from "../../components/CommentsSection";
@@ -69,7 +69,7 @@ export default async function PostDetailPage({ params }: Props) {
       </article>
 
       {/* Comments */}
-      <Suspense fallback={<Loader label="Loading comments…" />}>
+      <Suspense fallback={<CommentsSkeleton />}>
         <CommentsSection postId={Number(id)} />
       </Suspense>
     </div>
