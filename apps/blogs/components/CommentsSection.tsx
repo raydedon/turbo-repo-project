@@ -1,15 +1,15 @@
-import { cacheLife } from "next/cache";
-import { getCommentsByPostId } from "../lib/api";
-import type { Comment } from "../lib/types";
-import CommentCard from "./Comment";
+import { cacheLife } from 'next/cache';
+import { getCommentsByPostId } from '../lib/api';
+import type { Comment } from '../lib/types';
+import CommentCard from './Comment';
 
 interface Props {
   postId: number;
 }
 
 export default async function CommentsSection({ postId }: Props) {
-  "use cache";
-  cacheLife("hours");
+  'use cache';
+  cacheLife('hours');
 
   const comments = await getCommentsByPostId(postId);
 

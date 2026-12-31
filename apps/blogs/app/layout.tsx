@@ -1,20 +1,20 @@
-import type { Metadata } from "next";
-import localFont from "next/font/local";
-import ApolloProvider from "../components/ApolloProvider";
-import "./globals.css";
+import type { Metadata } from 'next';
+import localFont from 'next/font/local';
+import ApolloProvider from '../components/ApolloProvider';
+import './globals.css';
 
 const geistSans = localFont({
-  src: "./fonts/GeistVF.woff",
-  variable: "--font-geist-sans",
+  src: './fonts/GeistVF.woff',
+  variable: '--font-geist-sans',
 });
 const geistMono = localFont({
-  src: "./fonts/GeistMonoVF.woff",
-  variable: "--font-geist-mono",
+  src: './fonts/GeistMonoVF.woff',
+  variable: '--font-geist-mono',
 });
 
 export const metadata: Metadata = {
-  title: "Blogs",
-  description: "Blogs microfrontend",
+  title: 'Blogs',
+  description: 'Blogs microfrontend',
 };
 
 export default function RootLayout({

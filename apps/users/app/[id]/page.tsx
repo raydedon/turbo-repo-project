@@ -1,7 +1,7 @@
-import Link from "next/link";
-import { notFound } from "next/navigation";
-import { getUsers, getUserById, getPostsByUser } from "../../lib/api";
-import UserPostsSection from "../../components/UserPostsSection";
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
+import { getUsers, getUserById, getPostsByUser } from '../../lib/api';
+import UserPostsSection from '../../components/UserPostsSection';
 
 export async function generateStaticParams() {
   const users = await getUsers();
@@ -83,7 +83,7 @@ export default async function UserDetailPage({ params }: Props) {
 function Section({
   title,
   children,
-  className = "",
+  className = '',
 }: {
   title: string;
   children: React.ReactNode;

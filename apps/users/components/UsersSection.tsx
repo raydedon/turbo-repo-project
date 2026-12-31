@@ -1,11 +1,11 @@
-import Link from "next/link";
-import { getUsers } from "../lib/api";
-import type { User } from "../lib/types";
+import Link from 'next/link';
+import { getUsers } from '../lib/api';
+import type { User } from '../lib/types';
 
 const PER_PAGE = 5;
 const TH_CLASS =
-  "px-4 py-3 text-xs font-semibold uppercase tracking-wider text-muted";
-const TD_CLASS = "px-4 py-3.5 align-middle";
+  'px-4 py-3 text-xs font-semibold uppercase tracking-wider text-muted';
+const TD_CLASS = 'px-4 py-3.5 align-middle';
 
 interface IUsersPageProps {
   page: number;
@@ -117,7 +117,7 @@ function PageLink({
     <Link
       href={href}
       className={`rounded-md border border-border px-3 py-[0.4rem] text-sm ${
-        active ? "bg-accent font-semibold text-white" : "text-foreground"
+        active ? 'bg-accent font-semibold text-white' : 'text-foreground'
       }`}
     >
       {children}

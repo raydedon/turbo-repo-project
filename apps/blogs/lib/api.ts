@@ -1,16 +1,16 @@
-import { cacheLife } from "next/cache";
-import type { Comment, Post, PostsPage } from "./types";
+import { cacheLife } from 'next/cache';
+import type { Comment, Post, PostsPage } from './types';
 
 const GRAPHQL_URL =
-  process.env.NEXT_PUBLIC_GRAPHQL_URL ?? "http://localhost:4000/graphql";
+  process.env.NEXT_PUBLIC_GRAPHQL_URL ?? 'http://localhost:4000/graphql';
 
 async function gqlFetch<T>(
   query: string,
   variables?: Record<string, unknown>,
 ): Promise<T> {
   const res = await fetch(GRAPHQL_URL, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ query, variables }),
   });
 
@@ -65,8 +65,8 @@ export async function getPosts(
 }
 
 export async function getPostById(id: number): Promise<Post | undefined> {
-  "use cache";
-  cacheLife("hours");
+  'use cache';
+  cacheLife('hours');
 
   const data = await gqlFetch<{ post: Post | null }>(
     `query GetPost($id: ID!) {

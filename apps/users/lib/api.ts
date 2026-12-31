@@ -1,16 +1,16 @@
-import { cacheLife } from "next/cache";
-import type { Post, User } from "./types";
+import { cacheLife } from 'next/cache';
+import type { Post, User } from './types';
 
 const GRAPHQL_URL =
-  process.env.NEXT_PUBLIC_GRAPHQL_URL ?? "http://localhost:4000/graphql";
+  process.env.NEXT_PUBLIC_GRAPHQL_URL ?? 'http://localhost:4000/graphql';
 
 async function gqlFetch<T>(
   query: string,
   variables?: Record<string, unknown>,
 ): Promise<T> {
   const res = await fetch(GRAPHQL_URL, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ query, variables }),
   });
 
@@ -28,8 +28,8 @@ async function gqlFetch<T>(
 }
 
 export async function getUsers(): Promise<User[]> {
-  "use cache: remote";
-  cacheLife("hours");
+  'use cache: remote';
+  cacheLife('hours');
 
   const data = await gqlFetch<{ users: User[] }>(
     `query GetUsers {
@@ -60,8 +60,8 @@ export async function getUsers(): Promise<User[]> {
 }
 
 export async function getUserById(id: number): Promise<User | undefined> {
-  "use cache";
-  cacheLife("hours");
+  'use cache';
+  cacheLife('hours');
 
   const data = await gqlFetch<{ user: User | null }>(
     `query GetUser($id: ID!) {
@@ -93,8 +93,8 @@ export async function getUserById(id: number): Promise<User | undefined> {
 }
 
 export async function getPostsByUser(userId: number): Promise<Post[]> {
-  "use cache";
-  cacheLife("hours");
+  'use cache';
+  cacheLife('hours');
 
   const data = await gqlFetch<{ postsByUser: Post[] }>(
     `query GetPostsByUser($userId: ID!) {

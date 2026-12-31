@@ -1,20 +1,20 @@
-import type { Metadata } from "next";
-import localFont from "next/font/local";
-import ApolloProvider from "../components/ApolloProvider";
-import "./globals.css";
+import type { Metadata } from 'next';
+import localFont from 'next/font/local';
+import ApolloProvider from '../components/ApolloProvider';
+import './globals.css';
 
 const geistSans = localFont({
-  src: "./fonts/GeistVF.woff",
-  variable: "--font-geist-sans",
+  src: './fonts/GeistVF.woff',
+  variable: '--font-geist-sans',
 });
 const geistMono = localFont({
-  src: "./fonts/GeistMonoVF.woff",
-  variable: "--font-geist-mono",
+  src: './fonts/GeistMonoVF.woff',
+  variable: '--font-geist-mono',
 });
 
 export const metadata: Metadata = {
-  title: "Users",
-  description: "Users microfrontend",
+  title: 'Users',
+  description: 'Users microfrontend',
 };
 
 export default function RootLayout({
@@ -25,19 +25,18 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${geistSans.variable} ${geistMono.variable}`}>
-        <header
-          className="flex items-center gap-6 border-b border-border px-8 py-4"
-        >
+        <header className="flex items-center gap-6 border-b border-border px-8 py-4">
           <a
             href="/users"
             className="flex items-center text-lg leading-none font-bold text-foreground"
           >
             Users
           </a>
-          <nav
-            className="ml-auto flex items-center gap-4"
-          >
-            <a href="/" className="flex items-center text-sm leading-none font-medium">
+          <nav className="ml-auto flex items-center gap-4">
+            <a
+              href="/"
+              className="flex items-center text-sm leading-none font-medium"
+            >
               Blogs
             </a>
           </nav>

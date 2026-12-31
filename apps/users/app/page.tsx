@@ -1,4 +1,4 @@
-import UsersSection from "../components/UsersSection";
+import UsersSection from '../components/UsersSection';
 
 interface IUsersPageProps {
   searchParams: Promise<{ page?: string }>;

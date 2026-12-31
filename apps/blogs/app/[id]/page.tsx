@@ -1,9 +1,9 @@
-import { Suspense } from "react";
-import Link from "next/link";
-import { CommentsSkeleton } from "@repo/ui/comments-skeleton";
-import { notFound } from "next/navigation";
-import { getPostById, getPosts } from "../../lib/api";
-import CommentsSection from "../../components/CommentsSection";
+import { Suspense } from 'react';
+import Link from 'next/link';
+import { CommentsSkeleton } from '@repo/ui/comments-skeleton';
+import { notFound } from 'next/navigation';
+import { getPostById, getPosts } from '../../lib/api';
+import CommentsSection from '../../components/CommentsSection';
 
 export async function generateStaticParams() {
   const { posts } = await getPosts(1, 100);
@@ -28,11 +28,11 @@ export default async function PostDetailPage({ params }: Props) {
   }
 
   const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "BlogPosting",
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
     headline: post.title,
     datePublished: post.publishedAt,
-    author: post.author && { "@type": "Person", name: post.author.name },
+    author: post.author && { '@type': 'Person', name: post.author.name },
   };
 
   return (
@@ -41,7 +41,7 @@ export default async function PostDetailPage({ params }: Props) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           // Escape "<" so post text cannot close the script tag
-          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+          __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c'),
         }}
       />
 
@@ -75,9 +75,9 @@ export default async function PostDetailPage({ params }: Props) {
 }
 
 function formatDate(iso: string) {
-  return new Date(iso).toLocaleDateString("en-US", {
-    year: "numeric",
-    month: "long",
-    day: "numeric",
+  return new Date(iso).toLocaleDateString('en-US', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
   });
 }

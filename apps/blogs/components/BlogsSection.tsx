@@ -1,8 +1,9 @@
-import { cacheLife } from "next/cache";
-import Link from "next/link";
-import { getPosts } from "../lib/api";
-import type { Post } from "../lib/types";
-import BlogCard from "./BlogCard";
+import { cacheLife } from 'next/cache';
+import Link from 'next/link';
+import { getPosts } from '../lib/api';
+import type { Post } from '../lib/types';
+import BlogCard from './BlogCard';
+import LinkPendingIndicator from './LinkPendingIndicator';
 
 const PER_PAGE = 6;
 
@@ -11,8 +12,8 @@ interface IBlogsSectionProps {
 }
 
 export default async function BlogsSection({ page }: IBlogsSectionProps) {
-  "use cache: remote";
-  cacheLife("minutes");
+  'use cache: remote';
+  cacheLife('minutes');
 
   const { posts, total } = await getPosts(page, PER_PAGE);
   const totalPages = Math.ceil(total / PER_PAGE);
@@ -61,11 +62,13 @@ function PageLink({
   return (
     <Link
       href={href}
-      className={`rounded-md border border-border px-4 py-2 text-sm ${
-        active ? "bg-accent font-semibold text-white" : "text-foreground"
+      className={`relative rounded-md border border-border px-4 py-2 text-sm ${
+        active ? 'bg-accent font-semibold text-white' : 'text-foreground'
       }`}
+      prefetch={false}
     >
       {children}
+      <LinkPendingIndicator />
     </Link>
   );
 }
