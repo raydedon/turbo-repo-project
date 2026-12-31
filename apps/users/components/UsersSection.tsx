@@ -117,7 +117,7 @@ function PageLink({
     <Link
       href={href}
       className={`rounded-md border border-border px-3 py-[0.4rem] text-sm ${
-        active ? 'bg-accent font-semibold text-white' : 'text-foreground'
+        active ? 'bg-accent font-semibold text-background' : 'text-foreground'
       }`}
     >
       {children}

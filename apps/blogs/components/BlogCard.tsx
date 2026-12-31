@@ -30,7 +30,7 @@ export default function BlogCard({ post }: Props) {
           <span className="text-[0.8rem] text-accent">Read more →</span>
           {post.author && (
             <div className="flex items-center gap-1.5">
-              <div className="flex size-6 shrink-0 items-center justify-center rounded-full bg-accent text-[0.65rem] font-bold text-white">
+              <div className="flex size-6 shrink-0 items-center justify-center rounded-full bg-accent text-[0.65rem] font-bold text-background">
                 {post.author.name.charAt(0).toUpperCase()}
               </div>
               <div className="text-right">

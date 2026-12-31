@@ -63,7 +63,7 @@ function PageLink({
     <Link
       href={href}
       className={`relative rounded-md border border-border px-4 py-2 text-sm ${
-        active ? 'bg-accent font-semibold text-white' : 'text-foreground'
+        active ? 'bg-accent font-semibold text-background' : 'text-foreground'
       }`}
       prefetch={false}
     >
