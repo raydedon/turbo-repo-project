@@ -27,7 +27,7 @@ export default async function BlogsSection({ page }: IBlogsSectionProps) {
         </p>
       </div>
 
-      <div className="mb-10 grid grid-cols-[repeat(auto-fill,minmax(300px,1fr))] gap-5">
+      <div className="mb-10 grid grid-cols-[repeat(auto-fill,minmax(min(240px,100%),1fr))] sm:grid-cols-[repeat(auto-fill,minmax(300px,1fr))] gap-5">
         {posts.map((post: Post) => (
           <BlogCard key={post.id} post={post} />
         ))}
